@@ -31,6 +31,8 @@
 
 ### Changed
 
+- Advanced Discounts messages now show at the top of the order summary, above the line items. On phones they show above the checkout form and the cart’s items.
+- On phones, the single-page checkout no longer leaves a wide gap between the order summary and the contact information.
 - On a pickup order, the billing step now shows the billing address form alone when the customer has no saved address, instead of a single “Use a different billing address” choice. Without “Same as shipping address”, the new address choice reads “New billing address”.
 - “Pickup label” no longer shows in the control panel while “Enable customer pickup” is off.
 - The order confirmation page now shows “Paid” and “Balance due” in the order summary, in place of “Total paid” and “Balance” under “Payment”. A negative balance shows as “Credit”, and an order refunded in full shows neither row. An open authorization from a partial payment step now counts toward a completed order’s balance, as in Commerce. Override them with the `summary.paid` and `summary.balanceDue` translation keys.

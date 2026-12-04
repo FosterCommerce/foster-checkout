@@ -107,7 +107,7 @@
 
 
 				<div class="grid grid-cols-1 gap-4">
-					{{ include('foster-checkout/_components/app/advanced-coupons-messages') }}
+					{{ include('foster-checkout/_components/app/advanced-coupons-messages', { class: 'lg:hidden' }) }}
 
 					{% include 'foster-checkout/_components/app/steps-completed' with { step: 'billing' } %}
 

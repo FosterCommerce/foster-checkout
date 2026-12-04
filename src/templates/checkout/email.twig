@@ -40,6 +40,8 @@
 			<main class="pb-8 border-b border-gray-300 lg:pb-0 lg:border-b-0">
 
 				<div class="grid grid-cols-1 gap-4">
+					{{ include('foster-checkout/_components/app/advanced-coupons-messages', { class: 'lg:hidden' }) }}
+
 
 					<div class="border border-gray-250 rounded-lg overflow-hidden {{ craft.fostercheckout.settings.branding.style|default('rounded') == 'flat' ? 'lg:border lg:border-gray-300' : 'lg:border lg:border-gray-250' }}">
 
@@ -50,8 +52,6 @@
 						</div>
 
 						{{ include('foster-checkout/_components/app/flash-message') }}
-
-						{{ include('foster-checkout/_components/app/advanced-coupons-messages') }}
 
 						<div class="p-4">
 							{% set createAccountText = craft.fostercheckout.createAccountText()|striptags|trim %}
