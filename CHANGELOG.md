@@ -31,6 +31,7 @@
 
 ### Changed
 
+- On phones, the multi-step checkout shows the order summary above the steps, as the single-page checkout does, with Advanced Discounts messages under it.
 - Advanced Discounts messages now show at the top of the order summary, above the line items. On phones they show above the checkout form and the cart’s items.
 - On phones, the single-page checkout no longer leaves a wide gap between the order summary and the contact information.
 - On a pickup order, the billing step now shows the billing address form alone when the customer has no saved address, instead of a single “Use a different billing address” choice. Without “Same as shipping address”, the new address choice reads “New billing address”.
