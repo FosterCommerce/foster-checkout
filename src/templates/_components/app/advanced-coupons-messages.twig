@@ -1,4 +1,4 @@
-{# `class` limits the notices to one breakpoint: above the form on phones, in the summary on desktop #}
+{# `class` limits the notices to one breakpoint, since the cart shows them above its items on phones and in the summary on desktop #}
 {% set couponMessages = craft.fostercheckout.couponMessages(cart) %}
 {% if couponMessages %}
 	<div class="grid grid-cols-1 gap-4 {{ class ?? '' }}">
