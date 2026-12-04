@@ -25,7 +25,22 @@
 	{% include 'foster-checkout/_components/app/summary-include' with { step: 'single-page' } %}
 
 	<div class="grid grid-cols-1 gap-6 mt-4 lg:mt-0 lg:sticky lg:top-4 lg:p-4 lg:bg-white {{ isFlat ? 'lg:border lg:border-gray-300' : 'lg:rounded-lg lg:border lg:border-gray-250' }}">
-		<div class="grid grid-cols-1 gap-4">
+		<div class="grid grid-cols-1 gap-4" x-show="couponMessages.length" x-cloak>
+			<template x-for="(message, index) in couponMessages" :key="index">
+				<div data-fc-notice="discount" class="p-4 text-sm text-yellow-900 bg-yellow-100 border border-yellow-400 {{ isFlat ? 'flat' : 'rounded-lg' }}">
+					<p x-text="message"></p>
+				</div>
+			</template>
+		</div>
+
+		{% set summaryFields = craft.fostercheckout.checkoutFields('summary', cart) %}
+		{% set hasSummaryInputs = summaryFields|length or notesHandle %}
+
+		{# Collapses with the items when it has no fields, so a collapsed phone summary leaves no gap #}
+		<div
+			class="grid-cols-1 gap-4 {{ hasSummaryInputs ? 'grid' }}"
+			{% if not hasSummaryInputs %}:class="summaryOpen ? 'grid' : 'hidden lg:grid'"{% endif %}
+		>
 			{# The fields take input, so only what a customer reads collapses #}
 			<div
 				class="grid-cols-1 gap-6"
@@ -37,7 +52,6 @@
 				{% include 'foster-checkout/_components/app/summary-items' with { liveTotals: true } %}
 			</div>
 
-			{% set summaryFields = craft.fostercheckout.checkoutFields('summary', cart) %}
 			{% if summaryFields|length %}
 				<div
 					data-fc-panel="summary"

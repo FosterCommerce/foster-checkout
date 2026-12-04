@@ -1,5 +1,11 @@
-{% for message in craft.fostercheckout.couponMessages(cart) %}
-	<div data-fc-notice="discount" class="p-4 text-sm text-yellow-900 bg-yellow-100 border border-yellow-400 {{ craft.fostercheckout.settings.branding.style|default('rounded') == 'flat' ? 'flat' : 'rounded-lg' }}">
-		<p>{{ message }}</p>
+{# `class` limits the notices to one breakpoint: above the form on phones, in the summary on desktop #}
+{% set couponMessages = craft.fostercheckout.couponMessages(cart) %}
+{% if couponMessages %}
+	<div class="grid grid-cols-1 gap-4 {{ class ?? '' }}">
+		{% for message in couponMessages %}
+			<div data-fc-notice="discount" class="p-4 text-sm text-yellow-900 bg-yellow-100 border border-yellow-400 {{ craft.fostercheckout.settings.branding.style|default('rounded') == 'flat' ? 'flat' : 'rounded-lg' }}">
+				<p>{{ message }}</p>
+			</div>
+		{% endfor %}
 	</div>
-{% endfor %}
+{% endif %}

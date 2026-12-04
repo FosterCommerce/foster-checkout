@@ -71,7 +71,7 @@
 
 					{{ include('foster-checkout/_components/app/flash-message', { errors: cartErrors }) }}
 
-					{{ include('foster-checkout/_components/app/advanced-coupons-messages') }}
+					{{ include('foster-checkout/_components/app/advanced-coupons-messages', { class: 'lg:hidden' }) }}
 
 					{# Collected once per cart so each line item can check membership without rescanning adjustments #}
 					{# Coupon-gated discounts are excluded so a redeemed code doesn't read as a sale #}
@@ -139,6 +139,10 @@
 			<aside>
 				<div
 					class="lg:sticky lg:top-4 lg:p-4 lg:bg-white lg:rounded-lg {{ craft.fostercheckout.settings.branding.style|default('rounded') == 'flat' ? 'lg:border lg:border-gray-300' : 'lg:border lg:border-gray-250' }}">
+					{# Spaced from the summary fields when there are any, since the coupon block below has its own top margin #}
+					{% set hasSummaryInputs = craft.fostercheckout.checkoutFields('summary', cart)|length or craft.fostercheckout.settings.customerOrderNotesFieldHandle %}
+					{{ include('foster-checkout/_components/app/advanced-coupons-messages', { class: 'hidden lg:grid' ~ (hasSummaryInputs ? ' mb-6' : '') }) }}
+
 					<div class="grid grid-cols-1 gap-4">
 						{% include 'foster-checkout/_components/app/summary-forms' %}
 					</div>
