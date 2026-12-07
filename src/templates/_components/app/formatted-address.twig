@@ -1,9 +1,16 @@
 {% set address = address ?? null %}
 {% set liveId = liveId ?? null %}
 {% set sourceAddressId = sourceAddressId ?? null %}
+{# Pass `order` with its shipping address, so a pickup order names the pickup above the store location #}
+{% set order = order ?? null %}
+{% set pickupLabel = order ? craft.fostercheckout.customerPickupLabel() : null %}
 {% if address %}
 	{% set fallback = craft.fostercheckout.addressPreview(address, sourceAddressId) %}
 	<p>
+		{# A pickup copy without a customer name already carries the label as its name #}
+		{% if order and address.fullName != pickupLabel and craft.fostercheckout.isCustomerPickup(order) %}
+			<span class="block font-medium">{{ pickupLabel }}</span>
+		{% endif %}
 		{% if liveId %}
 			<span class="block" x-text="addressLabel({{ liveId }}, {{ fallback|json_encode }})">{{ fallback }}</span>
 		{% else %}

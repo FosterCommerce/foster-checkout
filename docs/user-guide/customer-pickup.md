@@ -16,7 +16,7 @@ A pickup order does not show the **Same as shipping address** billing choice, be
 
 The choice shows **Store location** at **Commerce -> Store Management -> General**. The pickup choice stays hidden until the store location has a street address.
 
-The order's shipping address is a copy of that location, named for the customer when their name is known and for the pickup label otherwise. Switching back to a saved or new address replaces the copy.
+The order's shipping address is a copy of that location, named for the customer when their name is known and for the pickup label otherwise. Switching back to a saved or new address replaces the copy. The order confirmation page and the completed shipping step show the pickup label above that address.
 
 ## Pricing pickup
 
