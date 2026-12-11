@@ -11,7 +11,7 @@ Two screens decide this together. Craft's address field layout, at **Settings ->
 | **Saved address limit** | How many of a customer's saved addresses the checkout lists. 10 by default |
 | **Saved address display** | Whether the checkout shows saved addresses as a list, a searchable dropdown, or a list until there are more than **Dropdown threshold**. List by default |
 | **Dropdown threshold** | The most saved addresses **Auto** still shows as a list. 5 by default |
-| **Phone field** | Handle of the address field that stores a phone number. Its input opens a phone keypad instead of a text keyboard |
+| **Phone field** | Handle of the address field that stores a phone number. Its input opens a phone keypad instead of a text keyboard, and the checkout passes the billing address's phone to Stripe Link |
 | **Hidden address fields** | Fields left off the checkout. They stay in the control panel |
 | **Hidden billing address fields** | Fields also left off a new billing address, such as a delivery switch, which a billing address does not use |
 | **Required shipping address fields** | Fields the checkout requires on a shipping address, and on a saved address a customer edits, beyond the fields the address layout requires |

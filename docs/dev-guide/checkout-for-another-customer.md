@@ -61,6 +61,104 @@ class Module extends BaseModule
 
 Leave `value` null to show the order's email.
 
+## Hiding the order's email
+
+To hide the order's email from the signed-in user, such as a company account's routing address, replace it in these places.
+
+| Where | How to replace it |
+| --- | --- |
+| The contact | Set `value` to a company name or account reference in a `Checkout::EVENT_DEFINE_CONTACT` handler. See [the contact shown](#the-contact-shown) |
+| Stripe's payment form | Set `elementOptions.defaultValues.billingDetails.email` in a `Checkout::EVENT_DEFINE_PAYMENT_FORM_PARAMS` handler |
+| The cart data each save returns | Replace `email` and remove `customerLinkHtml` in a handler for Commerce's `BaseFrontEndController::EVENT_MODIFY_CART_INFO` event |
+
+The single-page checkout also includes the order's email in its page configuration. No event changes it.
+
+To turn off Link on these orders, set `elementOptions.wallets.link` to `never` in the `Checkout::EVENT_DEFINE_PAYMENT_FORM_PARAMS` handler. See [Stripe and Link](./payment-form-params.md#stripe-and-link).
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace modules\shop;
+
+use Craft;
+use craft\commerce\controllers\BaseFrontEndController;
+use craft\commerce\elements\Order;
+use craft\commerce\events\ModifyCartInfoEvent;
+use craft\commerce\stripe\gateways\PaymentIntents;
+use craft\elements\User;
+use craft\helpers\ArrayHelper;
+use fostercommerce\fostercheckout\events\DefinePaymentFormParamsEvent;
+use fostercommerce\fostercheckout\services\Checkout;
+use yii\base\Event;
+use yii\base\Module as BaseModule;
+
+class Module extends BaseModule
+{
+	public function init(): void
+	{
+		parent::init();
+
+		Event::on(
+			Checkout::class,
+			Checkout::EVENT_DEFINE_PAYMENT_FORM_PARAMS,
+			static function (DefinePaymentFormParamsEvent $definePaymentFormParamsEvent): void {
+				$buyer = self::buyerForAnotherCustomer($definePaymentFormParamsEvent->order);
+
+				if (! $buyer instanceof User || ! $definePaymentFormParamsEvent->gateway instanceof PaymentIntents) {
+					return;
+				}
+
+				$definePaymentFormParamsEvent->params = ArrayHelper::merge($definePaymentFormParamsEvent->params, [
+					'elementOptions' => [
+						'defaultValues' => [
+							'billingDetails' => [
+								'email' => $buyer->email,
+							],
+						],
+						'wallets' => [
+							'link' => 'never',
+						],
+					],
+				]);
+			}
+		);
+
+		Event::on(
+			BaseFrontEndController::class,
+			BaseFrontEndController::EVENT_MODIFY_CART_INFO,
+			static function (ModifyCartInfoEvent $modifyCartInfoEvent): void {
+				$buyer = self::buyerForAnotherCustomer($modifyCartInfoEvent->cart);
+
+				if (! $buyer instanceof User) {
+					return;
+				}
+
+				$modifyCartInfoEvent->cartInfo['email'] = $buyer->email;
+				unset($modifyCartInfoEvent->cartInfo['customerLinkHtml']);
+			}
+		);
+	}
+
+	/**
+	 * The signed-in user, when another user is the order's customer.
+	 */
+	private static function buyerForAnotherCustomer(?Order $order): ?User
+	{
+		$currentUser = Craft::$app->getUser()->getIdentity();
+
+		if (! $order instanceof Order || ! $currentUser instanceof User || $order->getCustomerId() === $currentUser->id) {
+			return null;
+		}
+
+		return $currentUser;
+	}
+}
+```
+
+This example puts the signed-in user's email in Stripe's payment form and the cart data.
+
 ## Whether the address book is shown
 
 `craft.fostercheckout.canViewAddresses(cart)` returns whether the signed-in user can view the order customer's saved addresses. The checkout lists the address book, and ships to a picked address, only when it returns true.

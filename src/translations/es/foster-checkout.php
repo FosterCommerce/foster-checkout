@@ -588,7 +588,7 @@ return [
 	'settings.features.enableNewsletter' => 'Casilla del boletín',
 	'settings.features.enableNewsletterHelp' => 'Si el checkout ofrece la casilla del boletín. Klaviyo Connect suscribe a los clientes, o un módulo del sitio gestiona la suscripción.',
 	'settings.addresses.addressPhoneFieldHandle' => 'Campo de teléfono',
-	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle del campo de dirección con el número de teléfono, para que su entrada pida un teclado telefónico.',
+	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle del campo de dirección con el número de teléfono. Su entrada pide un teclado telefónico, y Stripe Link recibe el teléfono de la dirección de facturación.',
 	'settings.general.includesSummary' => 'Include del resumen',
 	'settings.general.includesSummaryHelp' => 'Ruta de plantilla que se renderiza en su propio contenedor sobre el resumen de pago. Recibe el carrito.',
 

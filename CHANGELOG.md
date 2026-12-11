@@ -66,9 +66,11 @@
 ### Removed
 
 - Removed `OptionConfig::$enableEstimatedShipping` and the unfinished `_components/app/estimated-shipping` template. Remove `options.enableEstimatedShipping` from `config/foster-checkout.php` if you set it there.
+- Removed the hidden `orderEmail` input from the payment form.
 
 ### Fixed
 
+- Fixed a bug where, after each save, the single-page checkout replaced the Stripe billing email a `Checkout::EVENT_DEFINE_PAYMENT_FORM_PARAMS` handler set for a signed-in customer.
 - Fixed a bug where the checkout cleared an error the server reported for a field, such as the email, and showed only “Unable to update cart.” The error now shows once, under the field, until the customer changes the value. A panel's error box now shows only errors with no field to show them under, and only in the panel they belong to.
 - Fixed a bug where a pickup cart stayed on the store location after the customer chose a new or incomplete shipping address.
 - Fixed a bug where the cart page showed a refused cart change as if it were saved. The cart page now lists the reasons the change was refused.

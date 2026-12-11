@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace modules\site;
 
 use craft\commerce\stripe\gateways\PaymentIntents;
+use craft\helpers\ArrayHelper;
 use fostercommerce\fostercheckout\events\DefinePaymentFormParamsEvent;
 use fostercommerce\fostercheckout\services\Checkout;
 use yii\base\Event;
@@ -34,7 +35,13 @@ class Module extends BaseModule
 				}
 
 				if ($definePaymentFormParamsEvent->order->getCustomer()?->fullName === null) {
-					$definePaymentFormParamsEvent->params['elementOptions']['wallets']['link'] = 'never';
+					$definePaymentFormParamsEvent->params = ArrayHelper::merge($definePaymentFormParamsEvent->params, [
+						'elementOptions' => [
+							'wallets' => [
+								'link' => 'never',
+							],
+						],
+					]);
 				}
 			}
 		);
@@ -45,6 +52,8 @@ class Module extends BaseModule
 `params` holds the parameters the checkout built for that gateway. For Stripe, they include `elementOptions`, the options the checkout creates Stripe's payment element with. For PayPal, they include the SDK URL options. For every other gateway except Manual and Mollie, `params` holds `order`, `submitButtonText` and `submitButtonClasses`. You can set any key the gateway's payment form template reads.
 
 For a Mollie gateway, `params` holds `paymentMethods`, the list of methods the checkout shows. Each method has `id`, `name`, `image` (an SVG URL) and `issuers` (each with `id` and `name`). The checkout renders that list itself and ignores every other key. On the single-page checkout, the event fires for each available Mollie gateway when the page loads and after every save.
+
+After each save, the single-page checkout rewrites Stripe's `elementOptions.defaultValues.billingDetails` from the billing address. It keeps a string `email` a handler set only for a signed-in customer.
 
 ## Stripe and Link
 

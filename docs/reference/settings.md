@@ -23,7 +23,7 @@ Keys on the Addresses screen:
 | Saved address limit | `savedAddressLimit` | How many of a customer's saved addresses the checkout lists, most recently updated first. Their primary address is always among them, and so are the addresses the cart already uses. Zero lists every address they have saved |
 | Saved address display | `savedAddressDisplay` | How the checkout shows saved addresses: `list`, `dropdown`, or `auto`, which shows a list up to `savedAddressDropdownThreshold` addresses and a dropdown past it. A value other than these three shows the list |
 | Dropdown threshold | `savedAddressDropdownThreshold` | The most saved addresses `auto` still shows as a list, counting the addresses the checkout lists. At least 1 |
-| Phone field | `addressPhoneFieldHandle` | Handle of the address field that stores a phone number, so its input opens a phone keypad |
+| Phone field | `addressPhoneFieldHandle` | Handle of the address field that stores a phone number. Its input opens a phone keypad, and the checkout passes the billing address's phone to Stripe Link |
 | Hidden address fields | `hiddenAddressFields` | Address fields left off the checkout. They stay in the control panel. A field the address layout marks required is always shown |
 | Hidden billing address fields | `hiddenBillingAddressFields` | Address fields also left off a new billing address, in addition to the hidden list. A field the address layout marks required is always shown |
 | Required shipping address fields | `requiredAddressFields` | Address fields required on a shipping address, and on a saved address a customer edits, beyond the fields the address layout requires. A hidden field is never required |
