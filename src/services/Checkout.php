@@ -223,6 +223,7 @@ class Checkout extends Component
 	 * @event DefinePaymentFormParamsEvent The event that is triggered before a gateway's payment form is rendered.
 	 *
 	 * ```php
+	 * use craft\helpers\ArrayHelper;
 	 * use fostercommerce\fostercheckout\events\DefinePaymentFormParamsEvent;
 	 * use fostercommerce\fostercheckout\services\Checkout;
 	 * use yii\base\Event;
@@ -232,7 +233,9 @@ class Checkout extends Component
 	 *     Checkout::EVENT_DEFINE_PAYMENT_FORM_PARAMS,
 	 *     function (DefinePaymentFormParamsEvent $event) {
 	 *         if ($event->gateway instanceof \craft\commerce\stripe\gateways\PaymentIntents) {
-	 *             $event->params['elementOptions']['wallets']['link'] = 'never';
+	 *             $event->params = ArrayHelper::merge($event->params, [
+	 *                 'elementOptions' => ['wallets' => ['link' => 'never']],
+	 *             ]);
 	 *         }
 	 *     }
 	 * );

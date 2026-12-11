@@ -587,7 +587,7 @@ return [
 	'settings.features.enableNewsletter' => 'Case du bulletin',
 	'settings.features.enableNewsletterHelp' => 'Si le checkout propose la case du bulletin. Klaviyo Connect inscrit les clients, ou un module du site gère l’inscription.',
 	'settings.addresses.addressPhoneFieldHandle' => 'Champ téléphone',
-	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle du champ d’adresse contenant le numéro de téléphone, pour que sa saisie demande un clavier téléphonique.',
+	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle du champ d’adresse contenant le numéro de téléphone. Sa saisie demande un clavier téléphonique, et Stripe Link reçoit le téléphone de l’adresse de facturation.',
 	'settings.general.includesSummary' => 'Include du récapitulatif',
 	'settings.general.includesSummaryHelp' => 'Chemin du gabarit rendu dans son propre conteneur au-dessus du récapitulatif de paiement. Reçoit le panier.',
 

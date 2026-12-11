@@ -162,7 +162,6 @@
 									{# Commerce reads redirect and cancelUrl from the un-namespaced body #}
 									{{ redirectInput(siteUrl(craft.fostercheckout.settings.paths.checkout ~ '/order', { number: cart.number, success: 'true' })) }}
 									{{ hiddenInput('cancelUrl', siteUrl(craft.fostercheckout.settings.paths.checkout ~ '/payment')|hash) }}
-									{{ hiddenInput('orderEmail', cart.email) }}
 
 									<div class="xl:border xl:border-gray-250 xl:rounded-lg xl:[&>div:first-of-type]:rounded-t-[7px] xl:[&>div:last-of-type]:rounded-b-[7px]">
 										{# Hidden mirror so a cart update elsewhere could use it, and so pay forms can read it #}

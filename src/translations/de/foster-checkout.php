@@ -587,7 +587,7 @@ return [
 	'settings.features.enableNewsletter' => 'Newsletter-Checkbox',
 	'settings.features.enableNewsletterHelp' => 'Ob der Checkout die Newsletter-Checkbox anbietet. Klaviyo Connect trägt Kunden ein, oder ein Site-Modul übernimmt die Anmeldung.',
 	'settings.addresses.addressPhoneFieldHandle' => 'Telefonfeld',
-	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle des Adressfelds mit der Telefonnummer, damit dessen Eingabe ein Telefontastenfeld anfordert.',
+	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle des Adressfelds mit der Telefonnummer. Dessen Eingabe fordert ein Telefontastenfeld an, und Stripe Link erhält die Telefonnummer der Rechnungsadresse.',
 	'settings.general.includesSummary' => 'Zusammenfassungs-Include',
 	'settings.general.includesSummaryHelp' => 'Vorlagenpfad, der in einem eigenen Container über der Checkout-Zusammenfassung gerendert wird. Erhält den Warenkorb.',
 

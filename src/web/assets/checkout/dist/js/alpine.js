@@ -7068,7 +7068,8 @@ const gatewayHandling = () => ({
       ...elementOptions.defaultValues,
       billingDetails: {
         name: billingAddress.fullName ?? "",
-        email: this.email ?? "",
+        // Keep the rendered email when signed in, since an EVENT_DEFINE_PAYMENT_FORM_PARAMS handler can set it
+        email: this.loggedIn ? elementOptions.defaultValues?.billingDetails?.email ?? this.email : this.email,
         // Passed so Link stops asking for a number the address form already collected
         phone: billingAddress[this.addressPhoneFieldHandle] ?? "",
         address: {

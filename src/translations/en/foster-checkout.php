@@ -588,7 +588,7 @@ return [
 	'settings.features.enableNewsletter' => 'Newsletter checkbox',
 	'settings.features.enableNewsletterHelp' => 'Whether the checkout shows the newsletter checkbox. Klaviyo Connect subscribes customers, or a site module handles the sign-up.',
 	'settings.addresses.addressPhoneFieldHandle' => 'Phone field',
-	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle of the address field holding a phone number, so its input asks for a phone keypad.',
+	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle of the address field holding a phone number. Its input asks for a phone keypad, and the checkout passes the billing address’s phone to Stripe Link.',
 	'settings.general.includesSummary' => 'Summary include',
 	'settings.general.includesSummaryHelp' => 'Template path rendered in its own container above the checkout summary. Receives the cart.',
 

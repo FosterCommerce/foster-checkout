@@ -144,7 +144,6 @@
 					{{ actionInput('commerce/payments/pay') }}
 					{{ redirectInput(siteUrl(craft.fostercheckout.settings.paths.checkout ~ '/order', { number: cart.number, success: 'true' })) }}
 					{{ hiddenInput('cancelUrl', siteUrl(craft.fostercheckout.settings.paths.checkout)|hash) }}
-					<input type="hidden" name="orderEmail" :value="email">
 
 					<div class="xl:border xl:border-gray-250 xl:rounded-lg xl:[&>div:first-of-type]:rounded-t-[7px] xl:[&>div:last-of-type]:rounded-b-[7px]" x-show="!awaitingGatewayForm">
 						{% for gateway in gateways %}
