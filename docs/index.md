@@ -30,7 +30,7 @@ A ready-made, best-practices cart and checkout for Craft Commerce.
 **Reference:**
 
 - [Settings](./reference/settings.md), every setting, its default and what overrides what
-- [Plugin integrations](./reference/integrations.md), what AvaTax, Gift Voucher, Klaviyo Connect, Postie, and others add
+- [Plugin integrations](./reference/integrations.md), what AvaTax, Gift Voucher, Klaviyo Connect, Mailchimp Connect, Postie, and others add
 - [Permissions](./reference/permissions.md), what each permission grants
 
 **Roadmap:** [ideas under consideration](./roadmap.md).

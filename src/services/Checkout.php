@@ -321,7 +321,7 @@ class Checkout extends Component
 	/**
 	 * @event NewsletterSubscribeEvent The event that is triggered when a customer submits their email with the newsletter checkbox ticked.
 	 *
-	 * A site that runs its newsletter on a service other than Klaviyo subscribes the customer here.
+	 * A site that runs its newsletter on a service other than Klaviyo or Mailchimp subscribes the customer here.
 	 *
 	 * ```php
 	 * use fostercommerce\fostercheckout\events\NewsletterSubscribeEvent;
@@ -332,7 +332,7 @@ class Checkout extends Component
 	 *     Checkout::class,
 	 *     Checkout::EVENT_NEWSLETTER_SUBSCRIBE,
 	 *     function (NewsletterSubscribeEvent $event) {
-	 *         MyMailchimp::subscribe($event->listId, $event->email);
+	 *         MyNewsletter::subscribe($event->listId, $event->email);
 	 *         $event->handled = true;
 	 *     }
 	 * );
@@ -737,7 +737,7 @@ class Checkout extends Component
 			return false;
 		}
 
-		// Require a list only for Klaviyo Connect, since a site handler can choose its own
+		// Require a list only for Klaviyo Connect, since an event handler can choose its own
 		$hasSubscriber = $this->hasEventHandlers(self::EVENT_NEWSLETTER_SUBSCRIBE)
 			|| ($this->klaviyoConnect() instanceof KlaviyoConnect && $this->newsletterListId() !== null);
 
@@ -752,7 +752,7 @@ class Checkout extends Component
 	}
 
 	/**
-	 * Subscribe the customer to the newsletter, through a site's own handler or Klaviyo Connect.
+	 * Subscribe the customer to the newsletter, through an event handler or Klaviyo Connect.
 	 *
 	 * @since 2.0.0
 	 */

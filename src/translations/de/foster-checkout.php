@@ -363,7 +363,7 @@ return [
 	'settings.appearance.titleHelp' => 'Erster Teil des Seitentitels. Leer lassen, um den Site-Namen zu verwenden.',
 
 	'settings.features.newsletterListId' => 'Newsletter-Listen-ID',
-	'settings.features.newsletterListIdHelp' => 'Liste oder Zielgruppe, in die die Newsletter-Checkbox Kunden einträgt, oder eine Umgebungsvariable wie $NEWSLETTER_LIST_ID, damit jede Umgebung ihre eigene nutzt. Klaviyo Connect benötigt eine.',
+	'settings.features.newsletterListIdHelp' => 'Liste oder Zielgruppe, in die die Newsletter-Checkbox Kunden einträgt, oder eine Umgebungsvariable wie $NEWSLETTER_LIST_ID, damit jede Umgebung ihre eigene nutzt. Klaviyo Connect benötigt eine. Mailchimp Connect ignoriert sie.',
 	'settings.features.enableCustomerPickup' => 'Kundenabholung aktivieren',
 	'settings.features.enableCustomerPickupHelp' => 'Ob Kunden im Checkout den unter Commerce -> Store Management -> General festgelegten Shop-Standort als Lieferadresse wählen können. Eine Abholbestellung wird an diese Adresse geliefert, sodass eine Versandart sie über die Zone treffen kann.',
 	'settings.features.customerPickupLabel' => 'Beschriftung der Abholung',
@@ -585,7 +585,7 @@ return [
 	'settings.features.continueShoppingLabelHelp' => 'Text des Links „Weiter einkaufen“.',
 	'settings.features.customerPickupTitle' => 'Abholung durch Kunden',
 	'settings.features.enableNewsletter' => 'Newsletter-Checkbox',
-	'settings.features.enableNewsletterHelp' => 'Ob der Checkout die Newsletter-Checkbox anbietet. Klaviyo Connect trägt Kunden ein, oder ein Site-Modul übernimmt die Anmeldung.',
+	'settings.features.enableNewsletterHelp' => 'Ob der Checkout die Newsletter-Checkbox anbietet. Klaviyo Connect, Mailchimp Connect oder ein Site-Modul trägt Kunden ein.',
 	'settings.addresses.addressPhoneFieldHandle' => 'Telefonfeld',
 	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle des Adressfelds mit der Telefonnummer. Dessen Eingabe fordert ein Telefontastenfeld an, und Stripe Link erhält die Telefonnummer der Rechnungsadresse.',
 	'settings.general.includesSummary' => 'Zusammenfassungs-Include',

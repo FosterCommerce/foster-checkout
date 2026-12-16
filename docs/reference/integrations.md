@@ -1,6 +1,6 @@
 # Plugin integrations
 
-Foster Checkout changes the checkout when one of these plugins is installed. AvaTax, Klaviyo Connect, and Net Terms also need settings turned on.
+Foster Checkout changes the checkout when one of these plugins is installed. AvaTax, Klaviyo Connect, Mailchimp Connect, and Net Terms also need settings enabled.
 
 | Plugin | Package | What it adds |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Foster Checkout changes the checkout when one of these plugins is installed. Ava
 | Blitz | `putyourlightson/craft-blitz` | Cart and checkout pages kept out of its cache |
 | Gift Voucher | `verbb/gift-voucher` | A voucher and gift card field on the payment step |
 | Klaviyo Connect | `fostercommerce/klaviyoconnect` 7.3.0 or later | Newsletter checkbox subscriptions to a Klaviyo list |
+| Mailchimp Connect | `fostercommerce/mailchimp-connect` | Newsletter checkbox subscriptions to a Mailchimp audience |
 | Net Terms | `fostercommerce/commerce-net-terms` | A [partial payment step](../dev-guide/partial-payments.md), with a setting at **Checkout -> Gateways** |
 | Postie | `verbb/postie` | Carrier shipping rates |
 | Stripe for Craft Commerce | `craftcms/commerce-stripe` | Stripe's payment element, with settings at **Checkout -> Gateways** for its layout, payment method order and Link |
@@ -20,7 +21,7 @@ Foster Checkout changes the checkout when one of these plugins is installed. Ava
 
 ## AvaTax
 
-**Verify shipping addresses** at **Checkout -> Addresses** needs AvaTax, with AvaTax's **Enable address validation** setting turned on. Verification covers addresses in the United States and Canada. For how it interacts with address suggestions, see [address fields](../user-guide/address-fields.md#address-verification-and-suggestions).
+**Verify shipping addresses** at **Checkout -> Addresses** needs AvaTax, with AvaTax's **Enable address validation** setting enabled. Verification covers addresses in the United States and Canada. For how it interacts with address suggestions, see [address fields](../user-guide/address-fields.md#address-verification-and-suggestions).
 
 ## Blitz
 
@@ -57,9 +58,13 @@ To release a hold whose payment can no longer succeed, open the code at **Gift V
 
 ## Klaviyo Connect
 
-With **Newsletter checkbox** turned on at **Checkout -> Features** and a Klaviyo list ID in **Newsletter list ID**, the checkout subscribes customers who select the newsletter checkbox to that list.
+With **Newsletter checkbox** enabled at **Checkout -> Features** and a Klaviyo list ID in **Newsletter list ID**, the checkout subscribes customers who select the newsletter checkbox to that list.
 
 The checkout ignores Klaviyo Connect versions before 7.3.0. For when the checkout shows the checkbox, or to use another newsletter service, see [newsletter services](../dev-guide/newsletter-services.md).
+
+## Mailchimp Connect
+
+With **Newsletter checkbox** enabled at **Checkout -> Features**, Mailchimp Connect subscribes customers who select the newsletter checkbox to the audience in its **Audience ID** setting. It ignores **Newsletter list ID**. With Klaviyo Connect also installed, the checkout skips the Klaviyo subscription. For double opt-in, see Mailchimp Connect's [newsletter signups](https://www.fostercommerce.com/craft-cms-plugins/mailchimp-connect/docs/user-guide/newsletter-signups).
 
 ## Postie
 

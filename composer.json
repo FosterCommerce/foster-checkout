@@ -34,6 +34,11 @@
 	},
 	"config": {
 		"sort-packages": true,
+		"audit": {
+			"ignore": {
+				"PKSA-2q83-1815-s24b": "TCPDF SSRF, fixed only in 7.0. Commerce requires TCPDF 6 through iio/libmergepdf."
+			}
+		},
 		"platform": {
 			"php": "8.3.37"
 		},
