@@ -364,7 +364,7 @@ return [
 	'settings.appearance.titleHelp' => 'Primera parte del título de la página. Déjalo en blanco para usar el nombre del sitio.',
 
 	'settings.features.newsletterListId' => 'ID de lista del boletín',
-	'settings.features.newsletterListIdHelp' => 'Lista o audiencia a la que la casilla del boletín suscribe a los clientes, o una variable de entorno como $NEWSLETTER_LIST_ID para que cada entorno use la suya. Klaviyo Connect necesita una.',
+	'settings.features.newsletterListIdHelp' => 'Lista o audiencia a la que la casilla del boletín suscribe a los clientes, o una variable de entorno como $NEWSLETTER_LIST_ID para que cada entorno use la suya. Klaviyo Connect necesita una. Mailchimp Connect la ignora.',
 	'settings.features.enableCustomerPickup' => 'Activar recogida del cliente',
 	'settings.features.enableCustomerPickupHelp' => 'Si el cliente puede elegir en el proceso de pago la ubicación de la tienda definida en Commerce -> Store Management -> General como dirección de envío. Un pedido de recogida se envía a esa dirección, de modo que un método de envío pueda coincidir por zona.',
 	'settings.features.customerPickupLabel' => 'Etiqueta de recogida',
@@ -586,7 +586,7 @@ return [
 	'settings.features.continueShoppingLabelHelp' => 'Texto del enlace «Seguir comprando».',
 	'settings.features.customerPickupTitle' => 'Recogida en tienda',
 	'settings.features.enableNewsletter' => 'Casilla del boletín',
-	'settings.features.enableNewsletterHelp' => 'Si el checkout ofrece la casilla del boletín. Klaviyo Connect suscribe a los clientes, o un módulo del sitio gestiona la suscripción.',
+	'settings.features.enableNewsletterHelp' => 'Si el checkout ofrece la casilla del boletín. Klaviyo Connect, Mailchimp Connect o un módulo del sitio suscribe a los clientes.',
 	'settings.addresses.addressPhoneFieldHandle' => 'Campo de teléfono',
 	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle del campo de dirección con el número de teléfono. Su entrada pide un teclado telefónico, y Stripe Link recibe el teléfono de la dirección de facturación.',
 	'settings.general.includesSummary' => 'Include del resumen',

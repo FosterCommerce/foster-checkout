@@ -8,7 +8,7 @@ use yii\base\Event;
 /**
  * Event for subscribing a customer who ticked the checkout's newsletter checkbox.
  *
- * Set `handled` to true once subscribed, so the checkout's Klaviyo Connect subscription is skipped.
+ * Set `handled` to true once subscribed, so the checkout skips the remaining handlers and its Klaviyo Connect subscription.
  *
  * @since 2.0.0
  */

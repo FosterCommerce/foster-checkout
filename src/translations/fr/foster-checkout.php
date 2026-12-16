@@ -363,7 +363,7 @@ return [
 	'settings.appearance.titleHelp' => 'Première partie du titre de la page. Laissez vide pour utiliser le nom du site.',
 
 	'settings.features.newsletterListId' => 'ID de liste du bulletin',
-	'settings.features.newsletterListIdHelp' => 'Liste ou audience à laquelle la case du bulletin inscrit les clients, ou une variable d’environnement comme $NEWSLETTER_LIST_ID pour que chaque environnement utilise la sienne. Klaviyo Connect en a besoin.',
+	'settings.features.newsletterListIdHelp' => 'Liste ou audience à laquelle la case du bulletin inscrit les clients, ou une variable d’environnement comme $NEWSLETTER_LIST_ID pour que chaque environnement utilise la sienne. Klaviyo Connect en a besoin. Mailchimp Connect l’ignore.',
 	'settings.features.enableCustomerPickup' => 'Activer le retrait client',
 	'settings.features.enableCustomerPickupHelp' => 'Si le client peut choisir au paiement l’adresse du magasin définie dans Commerce -> Store Management -> General comme adresse de livraison. Une commande en retrait est livrée à cette adresse, afin qu’un mode de livraison puisse la cibler par zone.',
 	'settings.features.customerPickupLabel' => 'Libellé du retrait',
@@ -585,7 +585,7 @@ return [
 	'settings.features.continueShoppingLabelHelp' => 'Texte du lien « Continuer vos achats ».',
 	'settings.features.customerPickupTitle' => 'Retrait en magasin',
 	'settings.features.enableNewsletter' => 'Case du bulletin',
-	'settings.features.enableNewsletterHelp' => 'Si le checkout propose la case du bulletin. Klaviyo Connect inscrit les clients, ou un module du site gère l’inscription.',
+	'settings.features.enableNewsletterHelp' => 'Si le checkout propose la case du bulletin. Klaviyo Connect, Mailchimp Connect ou un module du site inscrit les clients.',
 	'settings.addresses.addressPhoneFieldHandle' => 'Champ téléphone',
 	'settings.addresses.addressPhoneFieldHandleHelp' => 'Handle du champ d’adresse contenant le numéro de téléphone. Sa saisie demande un clavier téléphonique, et Stripe Link reçoit le téléphone de l’adresse de facturation.',
 	'settings.general.includesSummary' => 'Include du récapitulatif',

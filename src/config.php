@@ -34,8 +34,8 @@ return [
 	// (needs the AvaTax plugin with its own address validation turned on)
 	// 'enableAddressVerification' => false, // true|false
 
-	// Whether the checkout shows the newsletter checkbox. Klaviyo Connect subscribes customers,
-	// or a site module listening for Checkout::EVENT_NEWSLETTER_SUBSCRIBE does.
+	// Whether the checkout shows the newsletter checkbox. Klaviyo Connect, Mailchimp Connect, or a site module
+	// listening for Checkout::EVENT_NEWSLETTER_SUBSCRIBE subscribes customers.
 	// 'enableNewsletter' => false,
 
 	// The list or audience the newsletter checkbox subscribes customers to. Name an env var to keep each

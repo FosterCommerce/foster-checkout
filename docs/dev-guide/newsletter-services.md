@@ -1,6 +1,6 @@
 # Newsletter services
 
-Subscribe customers who select the newsletter checkbox to Mailchimp or another newsletter service. With Klaviyo Connect 7.3.0 or later installed and a list ID set, the checkout subscribes them to a Klaviyo list without code. For that setup, see [Klaviyo Connect](../reference/integrations.md#klaviyo-connect).
+Subscribe customers who select the newsletter checkbox to a newsletter service from a site module. Klaviyo Connect 7.3.0 or later and Mailchimp Connect subscribe them without code. For their setup, see [Klaviyo Connect](../reference/integrations.md#klaviyo-connect) and [Mailchimp Connect](../reference/integrations.md#mailchimp-connect).
 
 ## Listen for the event
 
@@ -28,7 +28,7 @@ class Module extends BaseModule
 			Checkout::class,
 			Checkout::EVENT_NEWSLETTER_SUBSCRIBE,
 			static function (NewsletterSubscribeEvent $newsletterSubscribeEvent): void {
-				Mailchimp::subscribe($newsletterSubscribeEvent->listId, $newsletterSubscribeEvent->email);
+				Newsletter::subscribe($newsletterSubscribeEvent->listId, $newsletterSubscribeEvent->email);
 				$newsletterSubscribeEvent->handled = true;
 			}
 		);
@@ -36,14 +36,14 @@ class Module extends BaseModule
 }
 ```
 
-`Mailchimp::subscribe()` stands in for your own service call.
+`Newsletter::subscribe()` stands in for your own service call.
 
 | Property | Value |
 | --- | --- |
 | `email` | The email the customer entered |
 | `listId` | **Newsletter list ID** at **Checkout -> Features**, with an environment variable name resolved. Null when blank |
 | `order` | The cart being checked out |
-| `handled` | Set to `true` after your handler subscribes the customer, so Klaviyo Connect does not subscribe them a second time |
+| `handled` | Set to `true` after your handler subscribes the customer. The checkout then skips the remaining handlers and the Klaviyo Connect subscription |
 
 `listId` is optional for a handler. Leave the setting blank and pick the list in code, or set it to an audience ID or an environment variable name such as `$NEWSLETTER_LIST_ID`.
 
@@ -51,9 +51,9 @@ class Module extends BaseModule
 
 The checkout shows the newsletter checkbox when all of these are true:
 
-- **Newsletter checkbox** is on at **Checkout -> Features**.
+- **Newsletter checkbox** is enabled at **Checkout -> Features**.
 - **Newsletter checkbox label** is set at **Checkout -> Notes & Links**.
-- A handler listens for `Checkout::EVENT_NEWSLETTER_SUBSCRIBE`, or Klaviyo Connect 7.3.0 or later is installed with a list ID set.
+- Mailchimp Connect or a site module's handler listens for `Checkout::EVENT_NEWSLETTER_SUBSCRIBE`, or Klaviyo Connect 7.3.0 or later is installed with a list ID set.
 - Nobody is signed in, or the signed-in user's email is the order's. See [checkout for another customer](./checkout-for-another-customer.md).
 
 On the stepped checkout, a signed-in customer sees the email step only when the checkout shows the checkbox.

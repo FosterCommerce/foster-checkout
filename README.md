@@ -12,7 +12,7 @@ A ready-made, best-practices cart and checkout for Craft Commerce.
 - Ask for the details your orders need (a purchase order number, for example), and place each field on the step where it fits.
 - Skip the shipping address for products that don't ship, and list your store location as a pickup address.
 - Catch mistyped email domains, and mistyped addresses with AvaTax, before the customer places the order.
-- Sign customers up for your newsletter through Klaviyo Connect or the email marketing service you already use.
+- Sign customers up for your newsletter through Klaviyo Connect, Mailchimp Connect, or the email marketing service you already use.
 
 ## How it works
 
@@ -36,7 +36,7 @@ composer require fostercommerce/craft-foster-checkout
 - [Getting started](https://www.fostercommerce.com/craft-cms-plugins/foster-checkout/docs/getting-started), from install to a checkout your customers can use
 - [Single-page checkout](https://www.fostercommerce.com/craft-cms-plugins/foster-checkout/docs/user-guide/single-page-checkout), running the checkout as one page
 - [Settings](https://www.fostercommerce.com/craft-cms-plugins/foster-checkout/docs/reference/settings), every setting, its default and what overrides what
-- [Plugin integrations](https://www.fostercommerce.com/craft-cms-plugins/foster-checkout/docs/reference/integrations), what AvaTax, Gift Voucher, Klaviyo Connect, Postie, and others add
+- [Plugin integrations](https://www.fostercommerce.com/craft-cms-plugins/foster-checkout/docs/reference/integrations), what AvaTax, Gift Voucher, Klaviyo Connect, Mailchimp Connect, Postie, and others add
 
 ## License
 

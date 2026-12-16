@@ -73,7 +73,7 @@ Place a test order to confirm payment works end to end.
 
 - [Settings](./reference/settings.md), every setting, its default and what overrides what
 - [Permissions](./reference/permissions.md), what each permission grants
-- [Plugin integrations](./reference/integrations.md), what AvaTax, Gift Voucher, Klaviyo Connect, Postie, and others add
+- [Plugin integrations](./reference/integrations.md), what AvaTax, Gift Voucher, Klaviyo Connect, Mailchimp Connect, Postie, and others add
 - [Address fields](./user-guide/address-fields.md), what the checkout asks for on an address
 - [Customer pickup](./user-guide/customer-pickup.md), listing the store location as a shipping address
 - [Products that don’t require shipping](./user-guide/products-that-dont-require-shipping.md), skipping shipping for services and other unshippable products
