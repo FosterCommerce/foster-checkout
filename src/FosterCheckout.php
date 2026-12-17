@@ -20,6 +20,7 @@ use craft\commerce\events\OrderNoticeEvent;
 use craft\commerce\events\ProcessPaymentEvent;
 use craft\commerce\events\PurchasableShippableEvent;
 use craft\commerce\models\PaymentSource;
+use craft\commerce\omnipay\events\SendPaymentRequestEvent;
 use craft\commerce\Plugin as Commerce;
 use craft\commerce\services\Payments;
 use craft\commerce\services\Purchasables;
@@ -46,6 +47,7 @@ use craft\web\Controller as WebController;
 use craft\web\Request as WebRequest;
 use craft\web\Response;
 use craft\web\View;
+use digitalpros\commerce\authorize\gateways\Gateway as AuthorizeGateway;
 use fostercommerce\fostercheckout\controllers\CartController as FosterCheckoutCartController;
 use fostercommerce\fostercheckout\controllers\VoucherController;
 use fostercommerce\fostercheckout\models\Settings;
@@ -54,6 +56,7 @@ use fostercommerce\fostercheckout\plugin\Services;
 use fostercommerce\fostercheckout\plugin\Variables;
 use fostercommerce\fostercheckout\services\CheckoutFieldLayouts;
 use fostercommerce\fostercheckout\services\PaymentRequests;
+use SimpleXMLElement;
 use verbb\giftvoucher\GiftVoucher;
 use yii\base\ActionEvent;
 use yii\base\Event;
@@ -82,6 +85,8 @@ class FosterCheckout extends Plugin
 	private const string VOUCHER_ACTION = 'foster-checkout/voucher/add-code';
 
 	private const string LINE_ITEM_REMOVED_NOTICE = 'lineItemRemoved';
+
+	private const int AUTHORIZE_ADDRESS_MAX_LENGTH = 60;
 
 	/**
 	 * @var array<int, string>
@@ -710,6 +715,7 @@ class FosterCheckout extends Plugin
 		$this->releaseStaleVoucherHoldsBeforePayment();
 		$this->releaseStaleVoucherHoldsOnStaffApply();
 		$this->registerPaymentRequests();
+		$this->shortenAuthorizeAddresses();
 	}
 
 	private function registerPaymentRequests(): void
@@ -873,6 +879,35 @@ class FosterCheckout extends Plugin
 			},
 			null,
 			false
+		);
+	}
+
+	/**
+	 * Shorten long addresses sent to Authorize.net, which rejects a payment when an address is over 60 characters.
+	 */
+	private function shortenAuthorizeAddresses(): void
+	{
+		if (! Craft::$app->getPlugins()->isPluginEnabled('commerce-authorize')) {
+			return;
+		}
+
+		Event::on(
+			AuthorizeGateway::class,
+			AuthorizeGateway::EVENT_BEFORE_SEND_PAYMENT_REQUEST,
+			static function (SendPaymentRequestEvent $sendPaymentRequestEvent): void {
+				/** @var SimpleXMLElement $requestData */
+				$requestData = $sendPaymentRequestEvent->requestData;
+
+				/** @var list<SimpleXMLElement> $addresses */
+				$addresses = $requestData->xpath('//*[local-name()="address"]');
+				foreach ($addresses as $address) {
+					if (mb_strlen((string) $address) > self::AUTHORIZE_ADDRESS_MAX_LENGTH) {
+						dom_import_simplexml($address)->textContent = mb_substr((string) $address, 0, self::AUTHORIZE_ADDRESS_MAX_LENGTH);
+					}
+				}
+
+				$sendPaymentRequestEvent->modifiedRequestData = $requestData;
+			}
 		);
 	}
 

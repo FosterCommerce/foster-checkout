@@ -95,6 +95,7 @@
 - Fixed a bug where the single-page checkout marked only one panel as saved when autofill changed two panels.
 - Fixed a bug where the single-page checkout did not list a payment method after a gift voucher brought the total to zero, until the customer reloaded the page.
 - Fixed a bug where, after an unfinished payment, a payment could fail or a gift voucher code could report no amount left.
+- Fixed an error that occurred when paying with Authorize.net if the billing or shipping address was longer than 60 characters.
 
 ## 2.0.0 - 2026-10-02
 
